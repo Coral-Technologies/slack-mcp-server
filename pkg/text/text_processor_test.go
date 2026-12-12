@@ -1,6 +1,8 @@
 package text
 
 import (
+	"fmt"
+	"strings"
 	"testing"
 )
 
@@ -158,5 +160,18 @@ func TestFilterSpecialCharsWithCommas(t *testing.T) {
 				t.Errorf("filterSpecialChars() = %q, expected %q", result, tt.expected)
 			}
 		})
+	}
+}
+
+func TestFilterSpecialCharsKeepsMoreThanTenURLs(t *testing.T) {
+	var in, want []string
+	for i := 0; i < 14; i++ {
+		u := fmt.Sprintf("https://example.com/fax/%d", i)
+		in = append(in, u)
+		want = append(want, u)
+	}
+	got := filterSpecialChars(strings.Join(in, " "))
+	if got != strings.Join(want, " ") {
+		t.Fatalf("URLs past the 10th were lost:\n%s", got)
 	}
 }

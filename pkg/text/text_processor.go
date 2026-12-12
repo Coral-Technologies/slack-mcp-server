@@ -262,7 +262,7 @@ func filterSpecialChars(text string) string {
 
 	protected := text
 	for i, url := range urls {
-		placeholder := "___URL_PLACEHOLDER_" + string(rune(48+i)) + "___"
+		placeholder := "___URL_PLACEHOLDER_" + strconv.Itoa(i) + "___"
 		protected = strings.Replace(protected, url, placeholder, 1)
 	}
 
@@ -271,7 +271,7 @@ func filterSpecialChars(text string) string {
 
 	// Restore the URLs
 	for i, url := range urls {
-		placeholder := "___URL_PLACEHOLDER_" + string(rune(48+i)) + "___"
+		placeholder := "___URL_PLACEHOLDER_" + strconv.Itoa(i) + "___"
 		cleaned = strings.Replace(cleaned, placeholder, url, 1)
 	}
 
